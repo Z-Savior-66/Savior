@@ -195,7 +195,7 @@ RecoveredPidStep RecoveredPid::update(Vec2 error, Vec2 trackedFeedforward,
         if (inHardDeadzoneX) seedResetX_ = true;
     } else px = axisPid(ex, dex, config_.kpX, config_.kiX, config_.kdX, dt,
                        config_.preserveIntegralOnReverse,
-                       tuneFor(config_.deadzoneX, inHardDeadzoneX, anticipatedFF.x),
+                       tuneFor(config_.deadzoneX, inHardDeadzoneX, static_cast<float>(anticipatedFF.x)),
                        integralX_, previousX_, dFilterX_, rawDx);
     if (config_.maskY || inHardDeadzoneY) {
         integralY_ = carryY_ = 0.0f;
@@ -204,7 +204,7 @@ RecoveredPidStep RecoveredPid::update(Vec2 error, Vec2 trackedFeedforward,
         if (inHardDeadzoneY) seedResetY_ = true;
     } else py = axisPid(ey, dey, config_.kpY, config_.kiY, config_.kdY, dt,
                        config_.preserveIntegralOnReverse,
-                       tuneFor(config_.deadzoneY, inHardDeadzoneY, anticipatedFF.y),
+                       tuneFor(config_.deadzoneY, inHardDeadzoneY, static_cast<float>(anticipatedFF.y)),
                        integralY_, previousY_, dFilterY_, rawDy);
     result.pid = { px, py };
     result.integral = { integralX_, integralY_ };

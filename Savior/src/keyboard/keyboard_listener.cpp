@@ -117,7 +117,7 @@ bool deviceMousePressed(const std::string& backend,int button){
         if(button==1)return makcuSerial->shooting_active;if(button==2)return makcuSerial->zooming_active;
         if(button==3)return makcuSerial->middle_active;if(button==4)return makcuSerial->side1_active;return makcuSerial->side2_active;
     }
-    if(backend=="MAKCUNEW")return makcuNewSerial&&makcuNewSerial->isOpen()&&makcuNewSerial->physicalButtonPressed(button)>0;
+    if(backend=="MAKCUNEW")return makcuNewSerial&&makcuNewSerial->isOpen()&&makcuNewSerial->physicalButtonPressed(button);
     if(backend=="KMBOXNET"&&kmboxNetSerial&&kmboxNetSerial->isOpen()){
         switch(button){case 1:return kmboxNetSerial->monitorMouseLeft()>0;case 2:return kmboxNetSerial->monitorMouseRight()>0;case 3:return kmboxNetSerial->monitorMouseMiddle()>0;case 4:return kmboxNetSerial->monitorMouseSide1()>0;case 5:return kmboxNetSerial->monitorMouseSide2()>0;}
     }
