@@ -566,6 +566,7 @@ AimpointRecoilPage::AimpointRecoilPage(QWidget* parent) : QWidget(parent) {
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     auto* controls = new QHBoxLayout;
+    controls->setContentsMargins(0, 6, 0, 0);
     enabled_ = new QCheckBox(QStringLiteral("启用弹道压枪"));
     enabled_->setObjectName("ballisticEnabled");
     controls->addWidget(enabled_);

@@ -159,12 +159,11 @@ AiModelPage::AiModelPage(QWidget* parent)
     auto* backendCard = new CardWidget(QStringLiteral("推理后端"),
                                        QStringLiteral("cpu"));
 
-    auto* backendLabel = new QLabel(QStringLiteral("TensorRT (CUDA)"));
+    auto* backendLabel = new QLabel(QStringLiteral("后端：TensorRT (CUDA)"));
     backendLabel->setToolTip(
         tr("TensorRT(CUDA): N 卡专用,延迟最低,需要 CUDA + TensorRT 运行时。\n"
            "DirectML 后端已于 2026-09-17 整条移除, 本程序现在只有这一个后端。"));
-    backendCard->contentLayout()->addWidget(
-        FormKit::fieldRow(QStringLiteral("后端"), backendLabel));
+    backendCard->contentLayout()->addWidget(backendLabel);
 
     m_backendStatusLabel = new QLabel;
     m_backendStatusLabel->setStyleSheet(QStringLiteral("color: #c0a040; font-size: 11px;"));

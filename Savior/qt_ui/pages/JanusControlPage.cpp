@@ -49,7 +49,7 @@ std::string& roleError(bool secondary){return secondary?secondaryInputLastError:
 }
 
 JanusControlPage::JanusControlPage(QWidget* parent) : QWidget(parent) {
-    auto* outer = new QVBoxLayout(this); outer->setContentsMargins(0,0,0,0);
+    auto* outer = new QVBoxLayout(this); outer->setContentsMargins(0,6,0,0);
     auto* scroll = new QScrollArea; scroll->setWidgetResizable(true); scroll->setFrameShape(QFrame::NoFrame);
     m_target=new QComboBox;m_target->setObjectName("janusDeviceRole");
     m_target->addItem(zh(u8"鼠标主盒子"),false);m_target->addItem(zh(u8"键盘副盒子"),true);
